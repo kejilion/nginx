@@ -333,7 +333,7 @@ def _kpanel_rules(sites, first_id):
         '    SecRule REQBODY_PROCESSOR "@streq JSON" "t:none,chain"',
         '    SecRule REQBODY_ERROR "@eq 0" "t:none,chain"',
         '    SecRule &ARGS:json.message "@eq 1" "t:none,chain"',
-        '    SecRule ARGS:json.message "@rx \\A[A-Za-z0-9_-]+\\z" "t:none,ctl:ruleRemoveTargetById=942100;ARGS:json.message"',
+        '    SecRule ARGS:json.message "@rx \\A[A-Za-z0-9_-]+\\z" "t:none,ctl:ruleRemoveTargetById=942100;ARGS:json.message,ctl:ruleRemoveTargetById=934100;ARGS:json.message"',
     ])
     rid += 1
 
