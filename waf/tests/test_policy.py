@@ -29,6 +29,15 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn('ruleEngine=Off',text)
         self.assertNotIn('ctl:requestBodyAccess=Off',text)
 
+    def test_kpanel_noise_guard_excludes_only_ciphertext_from_injection_categories(self):
+        self.config['sites'] = {'panel.example': {'profile': 'kpanel'}}
+        text = policy.render_profile_rules(self.config)
+        guard = next(line for line in text.splitlines() if 'SecRule ARGS:json.message' in line)
+        self.assertEqual(guard.split(',ctl:')[1:], [
+            'ruleRemoveTargetByTag=attack-sqli;ARGS:json.message',
+            'ruleRemoveTargetByTag=attack-rce;ARGS:json.message"',
+        ])
+
     def test_full_off_keeps_the_native_global_switch_authoritative(self):
         config={'mode':'off','sites':{'wp.example':{'profile':'wordpress'}}}
         self.assertFalse(policy.engine_enabled(config))
